@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JSON & Regex DevTools — Offline Privacy-First Workbench</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="header">
+    <div>
+      <h1>JSON &amp; Regex DevTools</h1>
+      <p>100% client-side — your data never leaves your browser.</p>
+    </div>
+    <nav class="tabs">
+      <button class="tab active" data-tab="json">JSON Studio</button>
+      <button class="tab" data-tab="regex">Regex Tester</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section id="tab-json" class="panel">
+      <div class="toolbar">
+        <button id="fmtBtn" class="btn primary">Format</button>
+        <button id="minBtn" class="btn">Minify</button>
+        <button id="sortBtn" class="btn">Sort Keys</button>
+        <button id="copyJsonBtn" class="btn">Copy Output</button>
+        <span id="jsonStatus" class="status">Ready</span>
+      </div>
+      <div class="split">
+        <label class="box">
+          <span>Input JSON</span>
+          <textarea id="jsonInput" spellcheck="false">{"service":"ai-gateway","version":"1.2.0","enabled":true,"models":["fast","balanced"],"limits":{"rpm":60,"timeout_ms":30000}}</textarea>
+        </label>
+        <label class="box">
+          <span>Output <em id="jsonMeta"></em></span>
+          <textarea id="jsonOutput" readonly spellcheck="false"></textarea>
+        </label>
+      </div>
+    </section>
+
+    <section id="tab-regex" class="panel hidden">
+      <div class="presets" id="regexPresets"></div>
+      <div class="regex-row">
+        <input id="rxPattern" type="text" value="[\w.+-]+@[\w-]+\.[\w.-]+" placeholder="Regex pattern…" spellcheck="false" />
+        <label class="flag"><input id="flagG" type="checkbox" checked /> g</label>
+        <label class="flag"><input id="flagI" type="checkbox" checked /> i</label>
+        <label class="flag"><input id="flagM" type="checkbox" /> m</label>
+        <span id="rxStatus" class="status">0 matches</span>
+      </div>
+      <div class="split">
+        <label class="box">
+          <span>Test Text</span>
+          <textarea id="rxText" spellcheck="false">Contact support@example.com or billing@my-app.io for help. Invalid: not-an-email@</textarea>
+        </label>
+        <div class="box">
+          <span>Highlighted Matches</span>
+          <div id="rxHighlight" class="highlight-box"></div>
+        </div>
+      </div>
+      <div class="matches-card">
+        <h3>Match Details</h3>
+        <ul id="rxMatches"></ul>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
